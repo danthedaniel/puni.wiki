@@ -1,0 +1,90 @@
+# Note
+
+The `Note` class provides an abstraction over the raw JSON objects stored in the usernotes wiki page.
+
+`Note`s are instantiated with the following signature:
+
+```python
+def __init__(self, user, note, subreddit=None, mod=None, link='', warning='none', note_time=int(time.time())):
+```
+
+**Arguments:**
+* `user`: the username of the user the note is attached to (str)
+* `note`: the message attached to the note (str)
+* `subreddit`: the subreddit the note comes from (str or PRAW Subreddit object)
+* `mod`: the username of the moderator that created the note (str)
+* `link`: the URL associated with the note. This can be a full reddit URL or usernote's shorthand format (str)
+* `warning`: the type of warning. must be in Note.warnings (str)
+* `time`: a UNIX epoch timestamp in seconds (int)
+
+## Instance Methods
+
+### `full_url`
+
+```python
+def full_url(self):
+```
+
+**Returns** - A string of the form `https://reddit.com/...`
+
+# UserNotes
+
+The `UserNotes` class provides methods for common usernotes operations. It maintains a cached copy of the usernotes as a `dict` in the instance variable `cached_json`.
+
+`UserNotes`s are instantiated with the following signature:
+
+```python
+def __init__(self, r, subreddit, lazy_start=False):
+```
+
+**Arguments**:
+* `r`: The PRAW Reddit instance
+* `subreddit`: The subreddit that holds the targeted usernotes wiki page (PRAW Subreddit object)
+* `lazy_start`: Whether to fetch the usernotes data immediately upon object instantiation (bool)
+
+## Instance Methods
+
+### `get_json`
+
+**Returns**: The decompressed usernotes object (dict)
+
+### `set_json`
+
+This method compresses and sends the currently cached json data (which is kept in an instance variable named `cached_json`) to reddit. It's called automatically after method calls that update the internal usernotes store.
+
+**Arguments**:
+* `reason`: This will show up in the wiki edit history (str)
+* `new_page`: Whether the page needs to be created instead of updated (bool)
+
+### `get_notes`
+
+Looks up and returns the usernotes belonging to a specified user
+
+**Arguments**:
+* `user`: The username of a reddit user (str)
+
+**Returns**: A list of the users's notes (list of `Note` objects)
+
+### `get_users`
+
+**Returns**: A list of users with usernotes (list of str)
+
+### `add_note`
+
+**Arguments**:
+* `note`: The note to add to the usernotes wiki page (`Note`)
+
+### `remove_note`
+
+Removes a single note from the usernotes store. If the user has no more notes left afterwards, the user is completely removed from the note store.
+
+**Arguments**:
+* `username`: The username of a reddit user with a note (str)
+* `index`: The index of the note (e.g. If deleting a user's first not, this should be 0) (int)
+
+### `remove_user`
+
+Removes a user and all of their notes from the usernote store.
+
+**Arguments**:
+* `username`: The username of a reddit user with a note (str)
