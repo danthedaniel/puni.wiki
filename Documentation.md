@@ -1,5 +1,9 @@
 # Note
 
+```python
+from puni import Note
+```
+
 The `Note` class provides an abstraction over the raw JSON objects stored in the usernotes wiki page.
 
 `Note`s are instantiated with the following signature:
@@ -28,6 +32,11 @@ def full_url(self):
 **Returns** - A string of the form `https://reddit.com/...`
 
 # UserNotes
+
+
+```python
+from puni import UserNotes
+```
 
 The `UserNotes` class provides methods for common usernotes operations. It maintains a cached copy of the usernotes as a `dict` in the instance variable `cached_json`.
 
