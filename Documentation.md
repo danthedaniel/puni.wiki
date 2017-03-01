@@ -6,7 +6,7 @@ from puni import Note
 
 The `Note` class provides an abstraction over the raw JSON objects stored in the usernotes wiki page.
 
-`Note`s are instantiated with the following signature:
+The `Note` class is instantiated with the following signature:
 
 ```python
 def __init__(self, user, note, subreddit=None, mod=None, link='', warning='none', note_time=int(time.time())):
@@ -40,7 +40,7 @@ from puni import UserNotes
 
 The `UserNotes` class provides methods for common usernotes operations. It maintains a cached copy of the usernotes as a `dict` in the instance variable `cached_json`.
 
-`UserNotes`s are instantiated with the following signature:
+The `UserNotes` class is instantiated with the following signature:
 
 ```python
 def __init__(self, r, subreddit, lazy_start=False):
@@ -53,17 +53,9 @@ def __init__(self, r, subreddit, lazy_start=False):
 
 ## Instance Methods
 
-### `get_json`
+### `get_users`
 
-**Returns**: The decompressed usernotes object (dict)
-
-### `set_json`
-
-This method compresses and sends the currently cached json data (which is kept in an instance variable named `cached_json`) to reddit. It's called automatically after method calls that update the internal usernotes store.
-
-**Arguments**:
-* `reason`: This will show up in the wiki edit history (str)
-* `new_page`: Whether the page needs to be created instead of updated (bool)
+**Returns**: A list of users with usernotes (list of str)
 
 ### `get_notes`
 
@@ -73,10 +65,6 @@ Looks up and returns the usernotes belonging to a specified user
 * `user`: The username of a reddit user (str)
 
 **Returns**: A list of the users's notes (list of `Note` objects)
-
-### `get_users`
-
-**Returns**: A list of users with usernotes (list of str)
 
 ### `add_note`
 
@@ -89,7 +77,7 @@ Removes a single note from the usernotes store. If the user has no more notes le
 
 **Arguments**:
 * `username`: The username of a reddit user with a note (str)
-* `index`: The index of the note (e.g. If deleting a user's first not, this should be 0) (int)
+* `index`: The index of the note (e.g. If deleting a user's first note, this should be 0) (int)
 
 ### `remove_user`
 
@@ -97,3 +85,19 @@ Removes a user and all of their notes from the usernote store.
 
 **Arguments**:
 * `username`: The username of a reddit user with a note (str)
+
+---
+
+*These methods are not part of `puni`'s public API.*
+
+### `get_json`
+
+**Returns**: The decompressed usernotes object (dict)
+
+### `set_json`
+
+This method compresses and sends the currently cached json data (which is kept in an instance variable named `cached_json`) to reddit. It's called automatically after method calls that update the internal usernotes store.
+
+**Arguments**:
+* `reason`: This will show up in the wiki edit history (str)
+* `new_page`: Whether the page needs to be created instead of updated (bool)
