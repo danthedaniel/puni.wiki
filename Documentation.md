@@ -18,7 +18,7 @@ def __init__(self, user, note, subreddit=None, mod=None, link='', warning='none'
 * `subreddit`: the subreddit the note comes from (str or PRAW Subreddit object)
 * `mod`: the username of the moderator that created the note (str)
 * `link`: the URL associated with the note. This can be a full reddit URL or usernote's shorthand format (str)
-* `warning`: the type of warning. must be in Note.warnings (str)
+* `warning`: the type of warning. The value supplied must be one of the values in Note.warnings (str)
 * `time`: a UNIX epoch timestamp in seconds (int)
 
 ## Instance Methods
