@@ -56,6 +56,7 @@ def __init__(self, r, subreddit, lazy_start=False):
 ### `get_users`
 
 **Returns**: A list of users with usernotes (list of str)
+* `lazy`: When true, changes made will not be reflected in the usernotes wiki page, and the usernotes cache will not be updated (bool)
 
 ### `get_notes`
 
@@ -63,6 +64,7 @@ Looks up and returns the usernotes belonging to a specified user
 
 **Arguments**:
 * `user`: The username of a reddit user (str)
+* `lazy`: When true, changes made will not be reflected in the usernotes wiki page, and the usernotes cache will not be updated (bool)
 
 **Returns**: A list of the users's notes (list of `Note` objects)
 
@@ -70,6 +72,7 @@ Looks up and returns the usernotes belonging to a specified user
 
 **Arguments**:
 * `note`: The note to add to the usernotes wiki page (`Note`)
+* `lazy`: When true, changes made will not be reflected in the usernotes wiki page, and the usernotes cache will not be updated (bool)
 
 ### `remove_note`
 
@@ -78,6 +81,7 @@ Removes a single note from the usernotes store. If the user has no more notes le
 **Arguments**:
 * `username`: The username of a reddit user with a note (str)
 * `index`: The index of the note (e.g. If deleting a user's first note, this should be 0) (int)
+* `lazy`: When true, changes made will not be reflected in the usernotes wiki page, and the usernotes cache will not be updated (bool)
 
 ### `remove_user`
 
@@ -85,6 +89,7 @@ Removes a user and all of their notes from the usernote store.
 
 **Arguments**:
 * `username`: The username of a reddit user with a note (str)
+* `lazy`: When true, changes made will not be reflected in the usernotes wiki page, and the usernotes cache will not be updated (bool)
 
 ---
 
