@@ -55,8 +55,10 @@ def __init__(self, r, subreddit, lazy_start=False):
 
 ### `get_users`
 
-**Returns**: A list of users with usernotes (list of str)
+**Arguments**:
 * `lazy`: When true, changes made will not be reflected in the usernotes wiki page, and the usernotes cache will not be updated (bool)
+
+**Returns**: A list of users with usernotes (list of str)
 
 ### `get_notes`
 
