@@ -56,7 +56,7 @@ def __init__(self, r, subreddit, lazy_start=False):
 ### `get_users`
 
 **Arguments**:
-* `lazy`: When true, changes made will not be reflected in the usernotes wiki page, and the usernotes cache will not be updated (bool)
+* `lazy`: When true, changes made will not be reflected in the usernotes wiki page, only the usernotes cache will be updated (bool)
 
 **Returns**: A list of users with usernotes (list of str)
 
@@ -66,7 +66,7 @@ Looks up and returns the usernotes belonging to a specified user
 
 **Arguments**:
 * `user`: The username of a reddit user (str)
-* `lazy`: When true, changes made will not be reflected in the usernotes wiki page, and the usernotes cache will not be updated (bool)
+* `lazy`: When true, changes made will not be reflected in the usernotes wiki page, only the usernotes cache will be updated (bool)
 
 **Returns**: A list of the users's notes (list of `Note` objects)
 
@@ -74,7 +74,7 @@ Looks up and returns the usernotes belonging to a specified user
 
 **Arguments**:
 * `note`: The note to add to the usernotes wiki page (`Note`)
-* `lazy`: When true, changes made will not be reflected in the usernotes wiki page, and the usernotes cache will not be updated (bool)
+* `lazy`: When true, changes made will not be reflected in the usernotes wiki page, only the usernotes cache will be updated (bool)
 
 ### `remove_note`
 
@@ -83,7 +83,7 @@ Removes a single note from the usernotes store. If the user has no more notes le
 **Arguments**:
 * `username`: The username of a reddit user with a note (str)
 * `index`: The index of the note (e.g. If deleting a user's first note, this should be 0) (int)
-* `lazy`: When true, changes made will not be reflected in the usernotes wiki page, and the usernotes cache will not be updated (bool)
+* `lazy`: When true, changes made will not be reflected in the usernotes wiki page, only the usernotes cache will be updated (bool)
 
 ### `remove_user`
 
@@ -91,7 +91,7 @@ Removes a user and all of their notes from the usernote store.
 
 **Arguments**:
 * `username`: The username of a reddit user with a note (str)
-* `lazy`: When true, changes made will not be reflected in the usernotes wiki page, and the usernotes cache will not be updated (bool)
+* `lazy`: When true, changes made will not be reflected in the usernotes wiki page, only the usernotes cache will be updated (bool)
 
 ---
 
@@ -103,7 +103,7 @@ Removes a user and all of their notes from the usernote store.
 
 ### `set_json`
 
-This method compresses and sends the currently cached json data (which is kept in an instance variable named `cached_json`) to reddit. It's called automatically after method calls that update the internal usernotes store.
+This method compresses and sends the current cached json data (which is kept in an instance variable named `cached_json`) to reddit. This method is called automatically after method calls that update the internal usernotes store (unless they are specified as "lazy").
 
 **Arguments**:
 * `reason`: This will show up in the wiki edit history (str)
